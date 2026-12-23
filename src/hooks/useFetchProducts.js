@@ -10,13 +10,13 @@ function useFetchProducts () {
         async function fetchProducts() {
             try {
                 setIsProductsLoading(true);
-                const response = await fetch("http://localhost:3000/products");
+                const response = await fetch("db.json"); // 배포한 사이트에는 json-server가 없어서 같이 올린 파일을 읽음
 
-                useFetchProducts
+                if (!response.ok) {throw new Error();}
 
                 const json = await response.json();
 
-                setProducts(json);
+                setProducts(json.products);
                 setIsProductsLoading(false);
             } catch {
                 setIsProductsError(true);

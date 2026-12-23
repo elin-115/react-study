@@ -9,14 +9,16 @@ function useFetchProduct(productId) {
         async function fetchProduct() {
             try {
                 setIsProductLoading(true);
-                const response = await fetch(`http://localhost:3000/products/${productId}?_embed=reviews`);
+                const response = await fetch("db.json");
 
                 if (!response.ok) {throw new Error();}
 
-                const json = await response.json();
-                console.log(json);
+                const { products, reviews } = await response.json();
+                const found = products.find(({ id }) => id === productId);
 
-                setProduct(json); // 상품 상세정보를 set
+                if (!found) {throw new Error();}
+
+                setProduct({ ...found, reviews: reviews.filter((review) => review.productId === productId) }); // 상품 상세정보를 set
                 setIsProductLoading(false);
             } catch {
                 setIsProductError(true);

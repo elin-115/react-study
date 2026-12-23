@@ -42,7 +42,7 @@ const Ecommerce = () => {
                         console.log(products);
                         return (
                             <Link key={id} to={`/products/${id}`} className={styles.productListItem}>
-                                <img src={image} />
+                                <img src={image} loading="lazy" />
                                 <div className={styles.productInfo}>
                                     <div className={styles.productCategory}>{category}</div>
                                     <div className={styles.productName}>{name}</div>
@@ -51,7 +51,7 @@ const Ecommerce = () => {
                             </Link>
                         );
                     })
-                };
+                }
             </div>
         </div>
     );

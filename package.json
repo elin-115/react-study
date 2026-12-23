@@ -5,7 +5,7 @@
   "homepage": "https://elin-115.github.io/react-study/",
   "type": "module",
   "scripts": {
-    "json-server": "json-server -p 3000 -s ./server ./server/db.json",
+    "json-server": "json-server -p 3000 -s ./public ./public/db.json",
     "start:dev": "concurrently \"npm run dev\" \"npm run json-server\"",
     "dev": "vite",
     "build": "vite build",
